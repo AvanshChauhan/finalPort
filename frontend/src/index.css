@@ -1,0 +1,80 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+
+  color: rgb(255, 255, 255);
+  background-color: #080808;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #080808;
+  color: #ffffff;
+}
+
+/* Tailwind Theme */
+@theme {
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      opacity: 0.5;
+      filter: drop-shadow(0 0 2px #A78BFA);
+    }
+
+    50% {
+      opacity: 1;
+      filter: drop-shadow(0 0 12px #A78BFA);
+    }
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #A78BFA,
+    #19C77A
+  );
+  border-radius: 20px;
+  border: 1px solid #080808;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #19C77A;
+}
+
+/* Firefox Support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #19C77A #080808;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
