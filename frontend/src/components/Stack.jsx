@@ -60,6 +60,7 @@ const Stack = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const title = titleRef.current;
       const content = contentRef.current;
 
@@ -144,13 +145,13 @@ const Stack = () => {
           {stackGroups.map((group) => (
             <div
               key={group.title}
-              className="rounded-2xl border border-[#21b858]/30 bg-white/[0.015] p-6 transition-all duration-300 hover:border-[#21b858]/70 hover:shadow-[0_0_20px_rgba(33,184,88,0.10)]"
+              className="rounded-2xl border border-[#21b858]/30 bg-white/[0.015] p-6 transition-all duration-300 hover:border-[#21b858] hover:bg-[#21b858]/[0.06] hover:shadow-[0_0_20px_rgba(33,184,88,0.18)]"
             >
               <h3 className="text-xl font-bold text-[#21b858]">{group.title}</h3>
               <ul className="mt-5 grid grid-cols-2 gap-3">
                 {group.items.map((item) => (
-                  <li key={item.name} className="flex min-w-0 items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-3 text-sm text-gray-300">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5">
+                  <li key={item.name} className="group/item flex min-w-0 items-center gap-3 rounded-xl border border-white/5 bg-black/20 p-3 text-sm text-gray-300 transition-colors duration-200 hover:border-[#21b858]/50 hover:bg-[#21b858]/10">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 transition-all duration-200 group-hover/item:shadow-[0_0_14px_rgba(33,184,88,0.3)]">
                       {item.image ? (
                         <img src={item.image} alt="" loading="lazy" className="h-full w-full object-contain" />
                       ) : (

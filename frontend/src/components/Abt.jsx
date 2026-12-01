@@ -11,6 +11,7 @@ const Abt = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const title = titleRef.current;
       const content = contentRef.current;
 

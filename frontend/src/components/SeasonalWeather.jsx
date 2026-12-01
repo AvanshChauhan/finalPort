@@ -22,6 +22,7 @@ const SeasonalWeather = () => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
 

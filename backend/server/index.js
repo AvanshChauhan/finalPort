@@ -20,15 +20,16 @@ const {
 // Express setup
 const app = express();
 const server = http.createServer(app);
+const portfolioOrigin = process.env.PORTFOLIO_ORIGIN || "http://localhost:5173";
 
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: portfolioOrigin
 }));
 
 // Socket.IO setup
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: portfolioOrigin,
     methods: ["GET", "POST"]
   }
 });

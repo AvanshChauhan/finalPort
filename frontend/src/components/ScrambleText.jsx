@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const ScrambleText = ({ text, duration = 3, className = "" }) => {
@@ -10,15 +10,11 @@ const ScrambleText = ({ text, duration = 3, className = "" }) => {
     if (!element) return;
 
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&";
-    const rainbow = [
-      "#ff4d4d",
-      "#ff9f43",
-      "#feca57",
-      "#1dd1a1",
-      "#48dbfb",
-      "#5f27cd",
-      "#ff6bcb",
-    ];
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      element.textContent = text;
+      return undefined;
+    }
 
     const progress = { value: 0 };
 
@@ -38,8 +34,7 @@ const ScrambleText = ({ text, duration = 3, className = "" }) => {
           span.textContent =
             chars[Math.floor(Math.random() * chars.length)];
 
-          span.style.color =
-            rainbow[Math.floor(Math.random() * rainbow.length)];
+          span.style.color = "#21b858";
         }
 
         element.appendChild(span);

@@ -29,12 +29,15 @@ const statusGlow = {
 };
 
 const RightSide = () => {
-  const [status, setStatus] = useState("connecting");
+  const endpoint = import.meta.env.VITE_STATUS_SOCKET_URL;
+  const [status, setStatus] = useState(endpoint ? "connecting" : "offline");
   const [pendingStatus, setPendingStatus] = useState(null);
   const statusRef = useRef(status);
 
   useEffect(() => {
-    const socket = io("http://localhost:3001");
+    if (!endpoint) return undefined;
+
+    const socket = io(endpoint);
 
     socket.on("discord-status", (newStatus) => {
       const receivedStatus = newStatus?.toLowerCase() || "connecting";
@@ -48,7 +51,7 @@ const RightSide = () => {
     });
 
     return () => socket.disconnect();
-  }, []);
+  }, [endpoint]);
 
   const completeStatusTransition = useCallback((nextStatus) => {
     statusRef.current = nextStatus;
@@ -77,6 +80,7 @@ const RightSide = () => {
         transition-all duration-500`}
       >
         <GlitchAvatar
+          key={currentImage}
           src={currentImage}
           status={status}
           nextStatus={pendingStatus}

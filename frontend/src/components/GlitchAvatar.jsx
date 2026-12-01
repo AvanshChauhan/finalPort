@@ -2,8 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
-const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
-
 const GlitchAvatar = ({
   src,
   status,
@@ -11,27 +9,14 @@ const GlitchAvatar = ({
   onTransitionComplete,
 }) => {
   const [displaySrc, setDisplaySrc] = useState("");
-  const [glitchText, setGlitchText] = useState("");
+  const [glitchText] = useState("LOADING...");
   const [loading, setLoading] = useState(Boolean(src));
   const [failed, setFailed] = useState(false);
   const glitchRef = useRef(null);
   const imageRef = useRef(null);
 
   useEffect(() => {
-    if (!src) {
-      setLoading(false);
-      setFailed(true);
-      return undefined;
-    }
-
-    const randomText = Array.from(
-      { length: 12 },
-      () => characters[Math.floor(Math.random() * characters.length)]
-    ).join("");
-
-    setGlitchText(randomText);
-    setLoading(true);
-    setFailed(false);
+    if (!src) return undefined;
 
     const image = new Image();
     let active = true;

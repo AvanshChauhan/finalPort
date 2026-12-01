@@ -1,7 +1,7 @@
 const Info = () => {
   return (
     <div
-      className="w-[260px] rounded-xl border border-[#A78BFA]/30
+      className="w-[260px] rounded-xl border border-[#21b858]/30
       bg-[#101010] p-4 shadow-[0_0_25px_rgba(167,139,250,0.12)]"
     >
       <h3 className="text-sm font-semibold text-white mb-3">

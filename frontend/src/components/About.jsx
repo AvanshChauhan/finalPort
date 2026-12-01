@@ -1,5 +1,4 @@
 
-import React from "react";
 import ScrambleText from "./ScrambleText";
 import RightSide from "./RightSide";
 
@@ -16,7 +15,7 @@ const About = () => {
         {/* Left Side */}
         <div className="min-w-0 flex-1">
 
-          <p className="inline-flex items-center rounded-2xl border border-[#A78BFA]/40 px-4 py-2 font-mono text-[#A78BFA] transition-colors duration-300 hover:border-[#8b68f6] hover:text-[#9371fa]">
+          <p className="inline-flex items-center rounded-2xl border border-[#21b858]/40 px-4 py-2 font-mono text-[#21b858] transition-colors duration-300 hover:border-[#21b858]">
             avansh@dev:~#
           </p>
 

@@ -1,3 +1,7 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import Info from "./Info";
+
 const AppearInfo = () => {
   const containerRef = useRef(null);
   const infoRef = useRef(null);

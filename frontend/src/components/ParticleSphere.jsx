@@ -30,7 +30,7 @@ const ParticleSphere = () => {
         nx,
         ny: y,
         nz, // unit direction from the center, used to scatter outward
-        size: Math.random() * 2 + 1.5,
+        size: 1.5 + ((i * 37) % 100) / 50,
         // nz is -1..1 here (the old code mixed pixels with a unit value)
         opacity: 0.45 + (nz + 1) * 0.275,
       });
@@ -39,6 +39,7 @@ const ParticleSphere = () => {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const ctx = gsap.context(() => {
       gsap.to(sphereRef.current, {
         rotationY: 360,
