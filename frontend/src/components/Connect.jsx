@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import NowPlaying from "./NowPlaying";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -213,6 +214,10 @@ const Connect = () => {
           >
             {copied ? "✓ COPIED" : "COPY"}
           </button>
+        </div>
+
+        <div className="mt-8 w-full max-w-2xl">
+          <NowPlaying />
         </div>
 
         {/* Footer */}

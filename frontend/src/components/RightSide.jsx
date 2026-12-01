@@ -1,8 +1,7 @@
 
 import Status from "./Status";
-import { useState, useEffect, useCallback, useRef } from "react";
-import { io } from "socket.io-client";
 import GlitchAvatar from "./GlitchAvatar";
+import usePresence from "../hooks/usePresence";
 
 const avatarImages = {
   online: "/images/online.gif",
@@ -29,35 +28,7 @@ const statusGlow = {
 };
 
 const RightSide = () => {
-  const endpoint = import.meta.env.VITE_STATUS_SOCKET_URL;
-  const [status, setStatus] = useState(endpoint ? "connecting" : "offline");
-  const [pendingStatus, setPendingStatus] = useState(null);
-  const statusRef = useRef(status);
-
-  useEffect(() => {
-    if (!endpoint) return undefined;
-
-    const socket = io(endpoint);
-
-    socket.on("discord-status", (newStatus) => {
-      const receivedStatus = newStatus?.toLowerCase() || "connecting";
-
-      if (receivedStatus === statusRef.current) {
-        setPendingStatus(null);
-        return;
-      }
-
-      setPendingStatus(receivedStatus);
-    });
-
-    return () => socket.disconnect();
-  }, [endpoint]);
-
-  const completeStatusTransition = useCallback((nextStatus) => {
-    statusRef.current = nextStatus;
-    setStatus(nextStatus);
-    setPendingStatus(null);
-  }, []);
+  const { status } = usePresence();
 
   const currentImage =
     avatarImages[status] || avatarImages.connecting;
@@ -83,8 +54,7 @@ const RightSide = () => {
           key={currentImage}
           src={currentImage}
           status={status}
-          nextStatus={pendingStatus}
-          onTransitionComplete={completeStatusTransition}
+          nextStatus={null}
         />
       </div>
 
