@@ -13,7 +13,7 @@ const Connect = () => {
 
   const [copied, setCopied] = useState(false);
 
-  // Replace with your actual email
+  
   const email = "avanshsingh2017@gmail.com";
 
   useEffect(() => {
