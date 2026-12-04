@@ -125,7 +125,7 @@ const Connect = () => {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative min-h-screen w-full overflow-hidden bg-[#080808] px-6 py-28 text-white sm:px-10"
+      className="relative min-h-screen w-full overflow-hidden px-6 py-28 text-white sm:px-10"
     >
       {/* Background Heading */}
       <div className="pointer-events-none absolute left-1/2 top-20 w-full -translate-x-1/2 text-center">
